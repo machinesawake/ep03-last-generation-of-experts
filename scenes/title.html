@@ -1,0 +1,18 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,folder,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({i:1,name:'Coders',sub:'The job AI actually does.',d:10});
+const L=['RADIOLOGISTS','CODERS','GRADUATES'];
+$('s').innerHTML=DEFS+BG+`<g filter="url(#sh)"><path d="M1920 1080 L1920 900 C1600 870 1300 940 1000 930 L900 1080Z" fill="${[C.mustard,C.coral,C.sky][T.i]}" filter="url(#torn)"/></g>`+
+L.map((l,i)=>`<g id=fl${i}>${folder(l,i+1)}</g>`).join('');
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:260px"><div class=k>FILE ${T.i+1}</div><div class=t style="position:relative;font-size:130px;margin-top:14px">${T.name}</div>
+<div class=b style="position:relative;font-size:44px;margin-top:22px;font-weight:600">${T.sub}</div></div>`;
+await document.fonts.ready;
+window.renderAt=t=>{
+ const a=ss(.2,3.0,t),z=ss(0,T.d,t);
+ L.forEach((_,i)=>{const x0=330+i*480,y0=300;
+  if(i==T.i)tr('fl'+i,`translate(${lerp(x0,1180,a)},${lerp(y0,250,a)}) rotate(${lerp(0,4,a)}) scale(${lerp(1.4,1.85,a)+z*.06})`);
+  else{const dir=i<T.i?-1:1;tr('fl'+i,`translate(${lerp(x0,x0+dir*900,a)},${lerp(y0,y0+700+i*80,a)}) rotate(${lerp(0,dir*16,a)}) scale(1.4)`);}});
+ rise('a',ss(1.6,2.4,t),30);};
+window.ready=1;
+</script></body></html>

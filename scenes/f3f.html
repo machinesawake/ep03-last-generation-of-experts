@@ -1,0 +1,17 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,fig,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({line:2.69,four:4.91,d:8.55});
+let p='';for(let i=0;i<10;i++)p+=`<g id=p${i}>${fig(0,0,2.4,C.navy)}</g>`;
+$('s').innerHTML=DEFS+BG+`<g filter="url(#sh)"><rect x="-20" y="860" width="1960" height="260" fill="${C.teal}" filter="url(#torn)"/></g><g filter="url(#sh)">${p}</g>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:240px;width:1300px"><div class=k>Recent graduates with a job</div>
+<div id=a1 class=t style="position:relative;font-size:60px;margin-top:20px">In a job that doesn't need their degree:</div>
+<div id=a2 class=t style="position:relative;font-size:96px;margin-top:12px;color:${C.coral}">more than 4 in 10.</div></div>
+<div id=src class=src>FEDERAL RESERVE BANK OF NEW YORK · LABOR MARKET FOR RECENT COLLEGE GRADUATES · 2026</div>`;
+await document.fonts.ready;const lit=[1,3,6,8];
+window.renderAt=t=>{
+ for(let i=0;i<10;i++){const k=back(.1+i*.07,.5+i*.07,t);const on=lit.includes(i)&&t>T.four+lit.indexOf(i)*.12;const e=$('p'+i);
+  e.setAttribute('transform',`translate(${330+i*140},${880}) scale(${Math.max(.001,k)})`);e.querySelectorAll('circle,path').forEach(q=>q.setAttribute('fill',on?C.coral:C.navy));}
+ op('a',ss(0,.5,t));rise('a1',ss(T.line,T.line+.4,t),20);rise('a2',ss(T.four,T.four+.4,t),20);op('src',.55*ss(T.line,T.line+.6,t));};
+window.ready=1;
+</script></body></html>

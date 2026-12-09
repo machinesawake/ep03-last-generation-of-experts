@@ -1,0 +1,26 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,fig,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({e:[0.6,4.9,8.1,11.38,14.98,18.66],now:22.43,nb:26.95,ge:30.04,d:33.69});
+const roles=['DOCTOR','ENGINEER','LAWYER','ACCOUNTANT','ANALYST','TRANSLATOR'];
+const tasks=['night scan reads','small bug fixes','document review','audit samples','first spreadsheets','routine contracts'];
+let s='';
+for(let i=0;i<6;i++){const x=1130+(i%3)*270,y=520+Math.floor(i/3)*330;
+ s+=`<g id=p${i}><g filter="url(#sh)">${fig(x,y,1.5,C.navy)}</g>
+ <g filter="url(#sh)"><rect x="${x-120}" y="${y+18}" width="240" height="96" rx="6" fill="${C.paper}" filter="url(#torn2)"/></g>
+ <text x="${x}" y="${y+56}" text-anchor="middle" font-family="Archivo Black" font-size="22" fill="${C.navy}">${roles[i]}</text>
+ <text id=tk${i} x="${x}" y="${y+92}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="22" fill="${C.navy}" fill-opacity=".7">${tasks[i]}</text>
+ <g id=ai${i}><rect x="${x-120}" y="${y+66}" width="240" height="40" fill="${C.paper}"/><text x="${x}" y="${y+94}" text-anchor="middle" font-family="Archivo Black" font-size="24" fill="${C.coral}">AI first</text></g></g>`;}
+$('s').innerHTML=DEFS+BG+s;
+let l='';for(let i=0;i<6;i++)l+=`<div id=l${i} class=t style="position:relative;font-size:36px;line-height:1.3">The ${roles[i].toLowerCase()}: <span style="font-family:Inter;font-weight:600;color:#4d5a62">${['reading scans overnight.','fixing small bugs.','document review.','ticking audit samples.','the first spreadsheet.','routine contracts.'][i]}</span></div>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:220px;width:820px"><div class=k>Where every expert started</div><div style="margin-top:18px">${l}</div>
+<div id=a1 class=t style="position:relative;font-size:54px;margin-top:26px">Now, AI does almost all of it <span style="color:${C.coral}">first.</span></div>
+<div id=a2 class=t style="position:relative;font-size:40px;margin-top:22px">AI doesn't have to beat a beginner.</div>
+<div id=a3 class=t style="position:relative;font-size:40px;margin-top:8px;color:${C.coral}">Just be good enough to try first.</div></div>`;
+await document.fonts.ready;
+window.renderAt=t=>{
+ for(let i=0;i<6;i++){const k=back(T.e[i]-.2,T.e[i]+.4,t);const x=1130+(i%3)*270,y=560+Math.floor(i/3)*330;tr('p'+i,`translate(${x},${y}) scale(${Math.max(.001,k)}) translate(${-x},${-y})`);
+  const f=ss(T.now+i*.15,T.now+.5+i*.15,t);op('ai'+i,f);rise('l'+i,ss(T.e[i],T.e[i]+.4,t),16);}
+ op('a',ss(.2,.7,t));for(const [id,a] of [['a1',T.now],['a2',T.nb],['a3',T.ge]])rise(id,ss(a,a+.4,t),20);};
+window.ready=1;
+</script></body></html>

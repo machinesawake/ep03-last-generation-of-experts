@@ -1,0 +1,17 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href=fonts.css><style>*{margin:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#0f171e;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#1b2a2c 0%,#0f171e 60%)}
+#row{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:0}
+#gt{font-family:'Archivo Black';font-size:150px;color:#4cc492;text-shadow:0 0 28px rgba(76,196,146,.55);margin-right:34px;transform:translateY(-6px)}
+#tx{font-family:'Archivo Black';font-size:112px;color:#e8e4d8;letter-spacing:4px;white-space:pre;overflow:hidden;width:0}
+#cur{width:70px;height:124px;background:#4cc492;box-shadow:0 0 30px rgba(76,196,146,.6);margin-left:14px}
+#cream{position:absolute;inset:0;background:#f2e6d0;opacity:0}</style></head><body>
+<div id=bg></div><div id=row><div id=gt>&gt;</div><div id=tx>MACHINES AWAKE</div><div id=cur></div></div><div id=cream></div>
+<script>
+const P=new URLSearchParams(location.search);const T=Object.assign({on:.2,type:.9,per:.085,hold:3.2,fade:3.9,d:4.6},JSON.parse(P.get('t')||'{}'));
+const W='MACHINES AWAKE',$=i=>document.getElementById(i);const ss=(a,b,t)=>{let x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)};
+document.fonts.ready.then(()=>{const FW=$('tx').scrollWidth;window.renderAt=t=>{
+ const a=ss(T.on,T.on+.5,t);$('row').style.opacity=a;const sc=1+.9*(1-ss(T.type-.35,T.type+.25,t));$('row').style.transform='scale('+sc+')';
+ const p=ss(T.type,T.type+W.length*T.per,t);$('tx').style.width=(p*FW)+'px';
+ const typing=t>=T.type&&p<1;$('cur').style.opacity=typing?1:((Math.floor(t/0.5)%2)?0.15:1);
+ $('cream').style.opacity=Math.max(1-ss(0,.35,t),ss(T.fade,T.d,t));};window.ready=1;});
+</script></body></html>

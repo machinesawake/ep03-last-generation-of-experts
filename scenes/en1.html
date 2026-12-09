@@ -1,0 +1,14 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,folder,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({q:4.22,why:8.54,d:9.64});
+$('s').innerHTML=DEFS+BG+`<g id=fold>${folder('RADIOLOGISTS',1)}</g><g id=tag transform="translate(1560,330) rotate(8)"><g filter="url(#sh)"><rect x="-120" y="-34" width="240" height="68" rx="6" fill="${C.coral}" filter="url(#torn2)"/></g><text x="0" y="12" text-anchor="middle" font-family="Archivo Black" font-size="30" fill="${C.paper}">REOPENED</text></g>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:250px;width:820px"><div class=k>File 1 · reopened</div>
+<div id=a1 class=t style="position:relative;font-size:58px;margin-top:20px">The job everyone said was doomed has more radiologists than ever.</div>
+<div id=a2 class=t style="position:relative;font-size:110px;margin-top:20px;color:${C.coral}">Why?</div></div>`;
+await document.fonts.ready;
+window.renderAt=t=>{const f=back(0,1.0,t);tr('fold',`translate(1200,${lerp(1200,260,f)}) rotate(${lerp(10,3,f)}) scale(1.9)`);
+ const g=back(1.0,1.5,t);tr('tag',`translate(1590,350) rotate(8) scale(${Math.max(.001,g)})`);
+ op('a',ss(.3,.8,t));rise('a1',ss(T.q,T.q+.4,t),20);rise('a2',ss(T.why,T.why+.4,t),20);};
+window.ready=1;
+</script></body></html>

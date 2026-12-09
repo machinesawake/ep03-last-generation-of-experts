@@ -1,0 +1,27 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,fig,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({sen:5.6,gap:9.82,sf:20.35,sf1:23.76,sf2:28.55,d:32.55});
+const N=10,miss=new Set([1,3,4,6,8,9]);let j='',s='',a='';
+for(let i=0;i<N;i++){const x=1000+i*82;j+=`<g id=j${i}>${fig(x,560,1.25,C.navy)}</g>`;s+=`<g id=s${i}>${fig(x,880,1.6,C.navy)}</g>`;
+ a+=`<g id=ar${i}><rect x="${x-3}" y="600" width="6" height="150" fill="${C.mustard}"/><path d="M${x-14} 745 L${x} 770 L${x+14} 745Z" fill="${C.mustard}"/></g>`;}
+$('s').innerHTML=DEFS+BG+`<text x="1000" y="440" font-family="Archivo Black" font-size="34" fill="${C.navy}">2026 · JUNIORS</text><text x="1000" y="960" font-family="Archivo Black" font-size="34" fill="${C.navy}">2036 · SENIORS</text>
+${a}<g filter="url(#sh)">${j}${s}</g>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:240px;width:760px"><div class=k>The arithmetic</div>
+<div id=a1 class=t style="position:relative;font-size:48px;margin-top:20px">Every senior was a junior about ten years earlier.</div>
+<div id=a2 class=t style="position:relative;font-size:68px;margin-top:22px;color:${C.coral}">2026's juniors<br>= 2036's seniors.</div></div>
+<div id=b style="position:absolute;left:170px;top:240px;width:760px"><div class=k>SignalFire · State of Talent · 2026</div>
+<div id=b1 class=t style="position:relative;font-size:48px;margin-top:20px">Big Tech hires about 2 in 3 fewer new graduates than in 2019.</div>
+<div id=b2 class=t style="position:relative;font-size:52px;margin-top:20px;color:${C.coral}">“A leadership crisis five to ten years down the road.”</div></div>
+<div id=sb class=src>SIGNALFIRE · STATE OF TALENT REPORT · JUNE 2026 · VS 2019</div>`;
+await document.fonts.ready;
+const col=(id,c)=>$(id).querySelectorAll('circle,path').forEach(q=>q.setAttribute('fill',c));
+window.renderAt=t=>{const gone=ss(T.gap,T.gap+1.2,t);
+ for(let i=0;i<N;i++){const m=miss.has(i);const ap=ss(.2+i*.05,.6+i*.05,t);
+  $('j'+i).style.opacity=ap*(m?1-gone*.85:1);col('j'+i,!m&&t>T.sen?C.coral:C.navy);
+  const f=m?ss(T.gap+.6,T.gap+1.8,t):0;$('s'+i).style.opacity=ap*(1-f*.85);
+  $('ar'+i).style.opacity=ss(T.sen,T.sen+.6,t)*(m?1-gone:1);}
+ op('a',ss(.2,.7,t)*(1-ss(T.sf-.5,T.sf,t)));rise('a1',ss(T.sen,T.sen+.4,t),20);rise('a2',ss(T.gap,T.gap+.4,t),20);
+ op('b',ss(T.sf,T.sf+.5,t));rise('b1',ss(T.sf1,T.sf1+.4,t),20);rise('b2',ss(T.sf2,T.sf2+.4,t),20);op('sb',.55*ss(T.sf1,T.sf1+.6,t));};
+window.ready=1;
+</script></body></html>

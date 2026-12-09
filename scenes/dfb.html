@@ -1,0 +1,49 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,fig,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({dc:2.48,build:6.11,stay:11.78,star:13.62,s4k:16.52,s57:19.01,rat:21.4,r1:23.77,r2:26.23,card:30.08,k2:32.22,grow:99,d:37.48});
+const CX=1400,CY=640,N=60;let ppl='';for(let i=0;i<N;i++)ppl+=`<g id=p${i}>${fig(0,0,1.0,C.navy)}</g>`;
+let racks='';for(let i=0;i<9;i++)racks+=`<rect x="${CX-300+i*68}" y="${CY-40}" width="40" height="110" rx="4" fill="#9a8f7c"/>`;
+let units='';for(let i=0;i<4;i++)units+=`<rect x="${CX-260+i*135}" y="${CY-118}" width="100" height="44" rx="8" fill="#9a8f7c"/>`;
+$('s').innerHTML=DEFS+BG+`<g id=dc><g filter="url(#sh)"><rect x="${CX-340}" y="${CY-80}" width="680" height="170" rx="10" fill="#e6d8bd" filter="url(#torn2)"/></g>${racks}${units}</g>
+<g filter="url(#sh)">${ppl}</g>
+<g id=rbar><g filter="url(#sh)"><rect id=money x="1150" width="200" fill="${C.mustard}" filter="url(#torn2)"/></g><text id=mt x="1250" text-anchor="middle" font-family="Archivo Black" font-size="30" fill="${C.navy}">$50B+</text>
+<g id=ppl2></g></g>`;
+let p2='';for(let i=0;i<1;i++)p2+=fig(1550,1000,2.2,C.coral);$('ppl2').innerHTML=`<g id=one filter="url(#sh)">${p2}</g><text id=ot x="1550" y="1050" text-anchor="middle" font-family="Archivo Black" font-size="26" fill="${C.navy}">≈1,000 jobs</text>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:240px;width:800px"><div class=k>Meta · Louisiana</div>
+<div id=a0 class=b style="position:relative;font-size:44px;margin-top:20px;font-weight:700">An AI data centre.</div>
+<div id=a1 class=t style="position:relative;font-size:68px;margin-top:14px">7,500 build it.</div>
+<div id=a2 class=t style="position:relative;font-size:68px;margin-top:10px;color:${C.coral}">About 1,000 stay.</div></div>
+<div id=b style="position:absolute;left:170px;top:240px;width:800px"><div class=k>Stargate · Texas</div>
+<div id=b1 class=t style="position:relative;font-size:68px;margin-top:20px">About 4,000 build it.</div>
+<div id=b2 class=t style="position:relative;font-size:68px;margin-top:10px;color:${C.coral}">At least 57 stay.</div></div>
+<div id=r style="position:absolute;left:170px;top:240px;width:800px"><div class=k>One site · the ratio</div>
+<div id=r1 class=t style="position:relative;font-size:64px;margin-top:20px">More than $50 billion.</div>
+<div id=r2 class=t style="position:relative;font-size:64px;margin-top:10px;color:${C.coral}">About 1,000 people to run it.</div></div>
+<div id=k style="position:absolute;left:170px;top:280px;width:1500px"><div id=k1 class=t style="position:relative;font-size:72px">The app boom: <span style="color:${C.coral}">careers.</span></div>
+<div id=k2 class=t style="position:relative;font-size:72px;margin-top:18px">The data-centre boom: <span style="color:${C.coral}">a few years of contracts.</span></div></div>
+<div id=sa class=src>LOUISIANA ECONOMIC DEVELOPMENT · JULY 2026</div><div id=sb class=src>BLOOMBERG LAW · 2025 · CONTRACTUAL MINIMUM</div><div id=sr class=src>LOUISIANA ECONOMIC DEVELOPMENT · JULY 2026 · META, RICHLAND PARISH</div>`;
+await document.fonts.ready;
+const stayA=new Set([3,11,18,26,33,41,48,55]),stayB=14;
+const P=[...Array(N).keys()].map(i=>{const a=i/N*Math.PI*2+((i*37)%7)*.03;const rx=420+((i*17)%5)*24,rz=200+((i*11)%5)*16;return [CX+Math.cos(a)*rx,CY+40+Math.sin(a)*rz];});
+const O=P.map((p,i)=>[p[0]+700+((i*7)%6)*30,p[1]+500]);
+window.renderAt=t=>{
+ const g=back(T.dc,T.dc+1.0,t);const rat=ss(T.rat-.5,T.rat,t),card=ss(T.card-.6,T.card,t);
+ tr('dc',`translate(${CX},${CY+90}) scale(${1-rat*.0},${Math.max(.02,g)}) translate(${-CX},${-CY-90})`);$('dc').style.opacity=(1-rat)*(1-card);
+ const phB=t>=T.star-.3;
+ for(let i=0;i<N;i++){let o=0,p=P[i],hot=false;
+  if(!phB){const app=ss(T.build+i*.03,T.build+.5+i*.03,t),st=stayA.has(i),lv=st?0:ss(T.stay+(i%12)*.08,T.stay+2.2+(i%12)*.08,t);o=app*(1-ss(.55,1,lv));p=[lerp(P[i][0],O[i][0],lv),lerp(P[i][1],O[i][1],lv)];hot=st&&t>T.stay+.3;o*=1-ss(T.star-.8,T.star-.3,t);}
+  else if(i%2===0){const app=ss(T.s4k+i*.03,T.s4k+.5+i*.03,t),st=i===stayB,lv=st?0:ss(T.s57+(i%10)*.08,T.s57+2.2+(i%10)*.08,t);o=app*(1-ss(.55,1,lv));p=[lerp(P[i][0],O[i][0],lv),lerp(P[i][1],O[i][1],lv)];hot=st&&t>T.s57+.3;}
+  o*=1-rat;const bob=o>0&&o<1?Math.abs(Math.sin(t*7+i))*5:0;const e=$('p'+i);e.setAttribute('transform',`translate(${p[0]},${p[1]-bob})`);e.style.opacity=o;
+  e.querySelectorAll('circle,path').forEach(q=>q.setAttribute('fill',hot?C.coral:C.navy));}
+ // ratio: tall money bar vs one small person
+ const m=back(T.r1,T.r1+.8,t)*(1-card),h=Math.max(0,m)*560;$('money').setAttribute('y',960-h);$('money').setAttribute('height',h);$('mt').setAttribute('y',940-h);$('mt').style.opacity=ss(T.r1,T.r1+.3,t)*(1-card);
+ const one=back(T.r2,T.r2+.6,t)*(1-card);tr('one',`translate(1550,1000) scale(${Math.max(.001,one)}) translate(-1550,-1000)`);$('ot').style.opacity=ss(T.r2+.2,T.r2+.5,t)*(1-card);
+ tr('rbar',`translate(0,${-40})`);$('rbar').style.display=t>T.r1-.1?'':'none';
+ op('a',ss(0,.5,t)*(1-ss(T.star-.5,T.star,t)));for(const [id,a] of [['a0',T.dc],['a1',T.build],['a2',T.stay]])rise(id,ss(a,a+.4,t),20);
+ op('b',ss(T.star,T.star+.5,t)*(1-ss(T.rat-.5,T.rat,t)));rise('b1',ss(T.s4k,T.s4k+.4,t),20);rise('b2',ss(T.s57,T.s57+.4,t),20);
+ op('r',ss(T.rat,T.rat+.5,t)*(1-ss(T.card-.5,T.card,t)));rise('r1',ss(T.r1,T.r1+.4,t),20);rise('r2',ss(T.r2,T.r2+.4,t),20);
+ op('k',ss(T.card,T.card+.3,t));rise('k1',ss(T.card,T.card+.4,t),20);rise('k2',ss(T.k2,T.k2+.4,t),20);
+ op('sa',.55*ss(T.build,T.build+.6,t)*(1-ss(T.star-.5,T.star,t)));op('sb',.55*ss(T.s4k,T.s4k+.6,t)*(1-ss(T.rat-.5,T.rat,t)));op('sr',.55*ss(T.r1,T.r1+.6,t)*(1-ss(T.card-.5,T.card,t)));};
+window.ready=1;
+</script></body></html>

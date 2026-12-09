@@ -1,0 +1,24 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({one:2.94,all:5.34,ace:8.7,anth:16.84,gr:21.98,d:25.9});
+const sign=(id,txt)=>`<g id=${id}><rect x="-6" y="0" width="12" height="150" fill="${C.wood}"/><g filter="url(#sh)"><rect id=${id}r x="-110" y="-60" width="220" height="64" rx="6" fill="${C.paper}" filter="url(#torn2)"/></g><text x="0" y="-17" text-anchor="middle" font-family="Archivo Black" font-size="${txt.length>8?22:26}" fill="${C.navy}">${txt}</text></g>`;
+const names=['LAW','FINANCE','SOFTWARE','MEDIA','SALES','ADMIN','DESIGN','SUPPORT','INSURANCE'];
+$('s').innerHTML=DEFS+BG+`<g filter="url(#sh)"><rect x="-20" y="900" width="1960" height="220" fill="${C.mustard}" filter="url(#torn)"/></g>${sign('tel','TELEPHONE')}${names.map((n,i)=>sign('n'+i,n)).join('')}`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:240px;width:800px">
+<div id=a1><div class=k>1920s</div><div class=t style="position:relative;font-size:56px;margin-top:14px">The automatic switch: <span style="color:${C.coral}">one industry.</span></div></div>
+<div id=a2 style="margin-top:40px"><div class=k>2026</div><div class=t style="position:relative;font-size:56px;margin-top:14px">AI: <span style="color:${C.coral}">almost every office job. At once.</span></div></div></div>
+<div id=b style="position:absolute;left:170px;top:250px;width:860px"><div class=t style="position:relative;font-size:60px">“No general law of economics says job creation must match job destruction.”</div>
+<div class=k style="margin-top:28px">Daron Acemoglu · Nobel-winning economist</div></div>
+<div id=c style="position:absolute;left:170px;top:250px;width:860px"><div class=k>Anthropic's economists · one possible outcome</div>
+<div id=c1 class=t style="position:relative;font-size:76px;margin-top:20px">A Great Recession <span style="color:${C.coral}">for white&#8209;collar workers.</span></div></div>
+<div id=sb class=src>GOLDMAN SACHS · TOP OF MIND · JUNE 2026</div><div id=sc class=src>ANTHROPIC · LABOR MARKET IMPACTS OF AI · MARCH 2026</div>`;
+await document.fonts.ready;
+window.renderAt=t=>{
+ const a1=back(T.one-.2,T.one+.4,t),gone=ss(T.all-.4,T.all,t);tr('tel',`translate(1400,760) scale(${Math.max(.001,a1*(1-gone))})`);$('telr').setAttribute('fill',C.coral);
+ names.forEach((n,i)=>{const a=back(T.all+i*.05,T.all+.45+i*.05,t);tr('n'+i,`translate(${1150+(i%3)*270+(Math.floor(i/3)%2)*60},${500+Math.floor(i/3)*170}) scale(${Math.max(.001,a)})`);$('n'+i+'r').setAttribute('fill',t>T.all+.8?C.coral:C.paper);});
+ op('a',ss(T.one-.3,T.one+.2,t)*(1-ss(T.ace-.5,T.ace,t)));rise('a1',ss(T.one,T.one+.4,t),20);rise('a2',ss(T.all,T.all+.4,t),20);
+ rise('b',ss(T.ace,T.ace+.5,t)*(1-ss(T.anth-.5,T.anth,t)),30);op('sb',.55*ss(T.ace,T.ace+.6,t)*(1-ss(T.anth-.5,T.anth,t)));
+ op('c',ss(T.anth,T.anth+.5,t));rise('c1',ss(T.gr,T.gr+.4,t),20);op('sc',.55*ss(T.anth,T.anth+.6,t));};
+window.ready=1;
+</script></body></html>

@@ -1,0 +1,24 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({q1:2.74,q2:5.10,q3:12.11,d:13.5});
+const W=1120,H=630,X=740,Y=230;
+$('s').innerHTML=DEFS+BG+`<g filter="url(#sh)"><circle cx="1830" cy="1010" r="210" fill="${C.mustard}" filter="url(#torn)"/></g>
+<g filter="url(#sh)"><path d="M0 1080 L0 990 C 300 960 600 1010 900 1000 L900 1080Z" fill="${C.coral}" filter="url(#torn)"/></g>
+<g filter="url(#sh)"><rect x="${X-40}" y="${Y-40}" width="${W+80}" height="${H+80}" rx="18" fill="${C.paper}" filter="url(#torn)"/></g>
+<rect x="${X-6}" y="${Y-6}" width="${W+12}" height="${H+12}" rx="10" fill="${C.navy}"/>`;
+document.body.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border-radius:8px;background:#00ff00"></div>
+<svg width=1920 height=1080 style="position:absolute;left:0;top:0">${DEFS}<g filter="url(#sh)"><rect x="${X-70}" y="${Y-40}" width="170" height="46" fill="#f3e3a6" opacity=".85" transform="rotate(-28 ${X} ${Y})" filter="url(#torn2)"/>
+<rect x="${X+W-90}" y="${Y+H-10}" width="170" height="46" fill="#f3e3a6" opacity=".85" transform="rotate(-28 ${X+W} ${Y+H})" filter="url(#torn2)"/></g>
+<g filter="url(#sh)"><path d="M1300 905 L1850 888 L1860 1010 L1308 1027Z" fill="${C.coral}" filter="url(#torn2)"/></g>
+<text x="1335" y="948" font-family="Archivo Black" font-size="26" fill="${C.navy}">Creative Destruction Lab / YouTube</text>
+<text x="1335" y="985" font-family="Inter" font-size="21" fill="${C.navy}">Geoff Hinton: On Radiology</text></svg>`);
+$('h').innerHTML=`<div style="position:absolute;left:120px;top:215px;width:540px"><div class=k>2016 · Geoffrey Hinton</div>
+<div class=t style="position:relative;font-size:32px;margin-top:12px;line-height:1.15">The “godfather of AI”, on radiologists:</div>
+<div id=q1 class=t style="position:relative;font-size:56px;margin-top:22px;line-height:1.05;color:${C.coral}">“People should stop training radiologists now.”</div>
+<div id=q2 class=b style="position:relative;font-size:28px;margin-top:22px;font-weight:700;line-height:1.2">“…within 5 years deep learning is going to do better than radiologists.”</div>
+<div id=q3 class=t style="position:relative;font-size:40px;margin-top:18px;color:${C.coral}">“It might be 10 years.”</div></div>`;
+await document.fonts.ready;
+window.renderAt=t=>{rise('q1',ss(T.q1,T.q1+.35,t),20);rise('q2',ss(T.q2,T.q2+.35,t),20);rise('q3',ss(T.q3,T.q3+.35,t),20);};
+window.ready=1;
+</script></body></html>

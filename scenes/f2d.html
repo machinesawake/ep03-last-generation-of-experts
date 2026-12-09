@@ -1,0 +1,36 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({r1:.5,r2:3.3,q:5.25,rev:7.4,soft:9.4,ex:15.62,now:23.17,end:26.93});
+const ad=(id,kind)=>`<g id=${id}><g filter="url(#sh)"><rect x="-70" y="-92" width="140" height="184" rx="6" fill="${kind?C.mustard:C.paper}" filter="url(#torn2)"/></g>
+<text x="-52" y="-56" font-family="Archivo Black" font-size="18" fill="${C.navy}">JOB AD</text><text id=${id}k x="-52" y="-30" font-family="Inter" font-weight="800" font-size="13" letter-spacing="1" fill="${C.navy}" opacity=".75">${kind?'BEGINNER':'EXPERIENCED'}</text>
+${[0,1,2,3,4].map(i=>`<rect x="-52" y="${-6+i*18}" width="${100-(i%3)*22}" height="7" rx="3" fill="${C.navy}" opacity=".25"/>`).join('')}</g>`;
+let pile='';for(let i=0;i<26;i++)pile+=ad('p'+i,i%4==0);
+let row='';for(let i=0;i<10;i++)row+=ad('ad'+i,0);
+$('s').innerHTML=DEFS+BG+`<g id=pile>${pile}</g><g id=row>${row}</g>`;
+$('h').innerHTML=`<div id=r style="position:absolute;left:170px;top:230px;width:1000px"><div class=k>So far</div>
+<div id=r1 class=t style="position:relative;font-size:64px;margin-top:20px">Faster coders? <span style="color:${C.coral}">Unclear.</span></div>
+<div id=r2 class=t style="position:relative;font-size:64px;margin-top:14px">AI layoffs? <span style="color:${C.coral}">Shaky numbers.</span></div></div>
+<div id=qq class=t style="left:170px;top:250px;width:1200px;font-size:96px">So what <i>did</i> change?</div>
+<div id=a style="position:absolute;left:170px;top:230px;width:900px"><div class=k>So what did change?</div><div class=t style="position:relative;font-size:96px;margin-top:20px">The job ads.</div></div>
+<div id=b style="position:absolute;left:170px;top:230px;width:820px"><div class=k>Software job ads, Nov 2026</div><div class=t style="position:relative;font-size:60px;margin-top:20px">Still about <span style="color:${C.coral}">a fifth below</span> where they were before the pandemic.</div></div>
+<div id=c style="position:absolute;left:170px;top:230px;width:1100px"><div class=k>Job ads in AI-exposed fields that want a beginner</div><div class=t style="position:relative;font-size:64px;margin-top:20px">2021: 3 in 10.</div>
+<div id=c2 class=t style="position:relative;font-size:64px;margin-top:14px">Now: <span style="color:${C.coral}">1 in 10.</span></div></div>
+<div id=src class=src>INDEED HIRING LAB, SEPT 2026 · INDEED VIA FRED, NOV 2026</div>`;
+await document.fonts.ready;
+const b21=new Set([1,4,7]),bNow=new Set([4]);
+window.renderAt=t=>{
+ const out=ss(T.ex-1,T.ex-.2,t);
+ for(let i=0;i<26;i++){const s=T.rev+i*.075,k=ss(s,s+1.0,t);const x=1110+((i*7)%11)*71,y=lerp(-300,420+((i*5)%6)*90,k);
+  tr('p'+i,`translate(${x},${y+out*900}) rotate(${((i*37)%50)-25+lerp(40,0,k)*(i%2?1:-1)})`);$('p'+i).style.display=t>s-.02?'':'none';}
+ const st=ss(T.ex-.6,T.ex+.6,t);
+ for(let i=0;i<10;i++){const k=back(T.ex-.6+i*.05,T.ex+.2+i*.05,t);const isB=t<T.now?b21.has(i):bNow.has(i);
+  const flip=b21.has(i)&&!bNow.has(i)?ss(T.now-.2,T.now+.3,t):0;const sx=Math.abs(Math.cos(flip*Math.PI))||.001;
+  tr('ad'+i,`translate(${260+i*160},${lerp(1300,800,Math.max(0,k))}) scale(${flip>.5||flip==0?1:1},1) scale(${sx},1)`);
+  const r=$('ad'+i).querySelector('rect');r.setAttribute('fill',(flip>0&&flip<.5)?(b21.has(i)?C.mustard:C.paper):(isB?C.mustard:C.paper));
+  $('ad'+i+'k').textContent=((flip>0&&flip<.5)?b21.has(i):isB)?'BEGINNER':'EXPERIENCED';$('ad'+i).style.display=st>0?'':'none';}
+ op('r',ss(T.r1-.3,T.r1,t)*(1-ss(T.q-.6,T.q-.1,t)));rise('r1',ss(T.r1,T.r1+.5,t),20);rise('r2',ss(T.r2,T.r2+.5,t),20);
+ op('qq',ss(T.q,T.q+.6,t)*(1-ss(T.rev-.25,T.rev,t)));const ra=ss(T.rev,T.rev+.35,t);$('a').style.transform=`scale(${lerp(1.08,1,ra)})`;$('a').style.transformOrigin='left top';op('a',ra*(1-ss(T.soft-.5,T.soft,t)));
+ rise('b',ss(T.soft+.1,T.soft+.7,t)*(1-ss(T.ex-.5,T.ex,t)),30);rise('c',ss(T.ex+.1,T.ex+.7,t),30);rise('c2',ss(T.now,T.now+.6,t),20);op('src',.55*ss(T.soft,T.soft+.6,t));};
+window.ready=1;
+</script></body></html>

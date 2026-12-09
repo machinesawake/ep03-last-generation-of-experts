@@ -1,0 +1,31 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({d:19.96,tools:6.46,three:18.23,c1:99,c2:99,c3:99});
+let hs='';for(let i=0;i<10;i++){const x=1050+(i%5)*155,y=380+Math.floor(i/5)*250;const ai=i!=6;
+ hs+=`<g id=h${i} filter="url(#sh)"><rect x="${x}" y="${y}" width="120" height="120" fill="${C.paper}" filter="url(#torn2)"/><path d="M${x-14} ${y+4} L${x+60} ${y-62} L${x+134} ${y+4}Z" fill="${ai?C.coral:'#cdbfa5'}" filter="url(#torn2)"/>
+ <rect x="${x+44}" y="${y+60}" width="32" height="60" fill="${C.navy}"/>${ai?`<circle cx="${x+60}" cy="${y-18}" r="13" fill="${C.paper}"/><text x="${x+60}" y="${y-11}" text-anchor="middle" font-family="Archivo Black" font-size="16" fill="${C.coral}">AI</text>`:''}</g>`;}
+const N=1040,CO=52,s=12,g=3,X0=1070,Y0=260;let tl='';const hot=[211,577,903];
+for(let i=0;i<N;i++){const x=X0+(i%CO)*(s+g),y=Y0+Math.floor(i/CO)*(s+g);tl+=`<rect id=t${i} x="${x}" y="${y}" width="${s}" height="${s}" rx="2" fill="${C.navy}" opacity="0"/>`;}
+let hx='';hot.forEach((i,j)=>{const x=X0+(i%CO)*(s+g)+s/2,y=Y0+Math.floor(i/CO)*(s+g)+s/2;hx+=`<g id=x${j} transform="translate(${x},${y})"><g filter="url(#sh)"><rect id=xr${j} x="-${s/2}" y="-${s/2}" width="${s}" height="${s}" rx="2" fill="${C.navy}"/></g></g>`;});
+$('s').innerHTML=DEFS+BG+`<g id=houses>${hs}</g><g id=tiles><g filter="url(#sh)"><rect x="${X0-28}" y="${Y0-28}" width="${CO*(s+g)+53}" height="${20*(s+g)+53}" rx="12" fill="${C.paper}" filter="url(#torn2)"/></g>${tl}</g>${hx}`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:260px;width:800px"><div class=k>Radiology practices, 2026</div><div class=t style="position:relative;font-size:84px;margin-top:20px">AI is in almost<br><span style="color:${C.coral}">9 in 10.</span></div></div>
+<div id=b style="position:absolute;left:170px;top:260px;width:800px"><div class=k>AI tools cleared for radiology in the US</div><div class=t style="position:relative;font-size:170px;margin-top:10px">1,000+</div></div>
+<div id=c style="position:absolute;left:170px;top:260px;width:800px"><div class=k>Tested in a real trial with patients</div><div class=t style="position:relative;font-size:170px;margin-top:10px;color:${C.coral}">3</div>
+<div id=c1 class=t style="position:relative;font-size:52px;margin-top:6px">out of more than 1,000.</div>
+<div id=c2 class=b style="position:relative;font-size:34px;line-height:1.25;margin-top:26px;font-weight:600">The rest were cleared without that kind of test.</div>
+<div id=c3 class=t style="position:relative;font-size:44px;margin-top:18px;color:${C.coral}">How well do they work alone? Nobody can say for sure.</div></div>
+<div id=src class=src>ACR / RBMA PRACTICE SURVEY, NOV 2026 · PLOS DIGITAL HEALTH, AUG 2026</div>`;
+await document.fonts.ready;
+window.renderAt=t=>{
+ const bo=ss(T.tools-.6,T.tools,t);
+ for(let i=0;i<10;i++){const k=back(.2+i*.08,.65+i*.08,t);const x=1110+(i%5)*155,y=440+Math.floor(i/5)*250;tr('h'+i,`translate(${x},${y+bo*900}) scale(${Math.max(.001,k)}) translate(${-x},${-y})`);}
+ $('houses').style.display=bo>=1?'none':'';
+ const tv=t>=T.tools-.1;$('tiles').style.display=tv?'':'none';
+ for(let i=0;i<N;i++){const s0=T.tools+i/N*2.6;$('t'+i).setAttribute('opacity',ss(s0,s0+.25,t));}
+ const dim=ss(T.three-.2,T.three+.4,t);$('tiles').style.opacity=tv?lerp(1,.35,dim):0;
+ hot.forEach((i,j)=>{const show=t>=T.tools+i/N*2.6;const r=back(T.three-.1,T.three+.6,t);const bx=$('x'+j);bx.style.opacity=show?1:0;$('xr'+j).setAttribute('fill',t>=T.three-.1?C.coral:C.navy);
+   const base=bx.getAttribute('transform').split(' scale')[0];bx.setAttribute('transform',base+` scale(${1+Math.max(0,r)*4.5})`);});
+ op('a',ss(.3,1,t)*(1-ss(T.tools-.5,T.tools,t)));op('b',ss(T.tools+.3,T.tools+1,t)*(1-ss(T.three-.5,T.three,t)));rise('c',ss(T.three+.1,T.three+.6,t),30);rise('c1',ss(T.c1,T.c1+.4,t),20);rise('c2',ss(T.c2,T.c2+.4,t),20);rise('c3',ss(T.c3,T.c3+.4,t),20);op('src',.55*ss(.8,1.4,t));};
+window.ready=1;
+</script></body></html>

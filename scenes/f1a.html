@@ -1,0 +1,18 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,folder,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({d:8});
+$('s').innerHTML=DEFS+BG+`<g filter="url(#sh)"><path d="M1920 1080 L1920 900 C1600 870 1300 940 1000 930 L900 1080Z" fill="${C.mustard}" filter="url(#torn)"/></g>`+
+['RADIOLOGISTS','CODERS','GRADUATES'].map((l,i)=>`<g id=fl${i}>${folder(l,i+1)}</g>`).join('');
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:260px"><div class=k>FILE 1</div><div class=t style="position:relative;font-size:130px;margin-top:14px">Radiologists</div>
+<div class=b style="position:relative;font-size:44px;margin-top:22px;font-weight:600">The job that was supposed to go.</div></div>`;
+await document.fonts.ready;
+window.renderAt=t=>{
+ const a=ss(.2,3.0,t),z=ss(0,T.d,t);
+ // start: three folders in a row like cold-open end; file 1 moves right & grows, others slide off
+ tr('fl0',`translate(${lerp(330,1180,a)},${lerp(300,250,a)}) rotate(${lerp(-3,4,a)}) scale(${lerp(1.4,1.85,a)+z*.06})`);
+ tr('fl1',`translate(${lerp(810,1300,a)},${lerp(300,1300,a)}) rotate(${lerp(2,14,a)}) scale(1.4)`);
+ tr('fl2',`translate(${lerp(1290,2100,a)},${lerp(300,900,a)}) rotate(${lerp(-1,20,a)}) scale(1.4)`);
+ rise('a',ss(1.6,2.4,t),30);};
+window.ready=1;
+</script></body></html>

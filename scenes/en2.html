@@ -1,0 +1,33 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({yrs:4.41,pub:10.16,med:14.33,bolt:20.12,sw:22.33,only:26.12,not:31.86,d:33.92});
+const ladder=(id,x,col)=>{let r='';for(let i=0;i<9;i++)r+=`<rect id=${id}r${i} x="${x+8}" y="${900-i*70-40}" width="124" height="16" rx="5" fill="${col}"/>`;
+ return `<g id=${id} filter="url(#sh)"><rect x="${x}" y="300" width="18" height="620" rx="6" fill="${col}"/><rect x="${x+122}" y="300" width="18" height="620" rx="6" fill="${col}"/>${r}</g>`;};
+let bolts='';for(let i=0;i<5;i++)bolts+=`<g id=bo${i}><circle cx="1120" cy="${360+i*120}" r="14" fill="${C.navy}"/><circle cx="1260" cy="${360+i*120}" r="14" fill="${C.navy}"/></g>`;
+$('s').innerHTML=DEFS+BG+`<g filter="url(#sh)"><rect x="1030" y="250" width="320" height="680" rx="8" fill="${C.teal}" filter="url(#torn2)"/></g>
+<text x="1190" y="980" text-anchor="middle" font-family="Archivo Black" font-size="26" fill="${C.navy}">RADIOLOGY</text>
+${ladder('L1',1120,C.wood)}${bolts}${ladder('L2',1560,C.wood)}
+<text id=ol x="1630" y="980" text-anchor="middle" font-family="Archivo Black" font-size="22" fill="${C.navy}">SOFTWARE · LAW · FINANCE</text>
+<g filter="url(#sh)"><rect x="-20" y="930" width="1960" height="200" fill="${C.mustard}" filter="url(#torn)"/></g>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:240px;width:800px"><div class=k>Radiology</div>
+<div id=a1 class=t style="position:relative;font-size:48px;margin-top:20px">About 5 years of required, supervised training.</div>
+<div id=a2 class=t style="position:relative;font-size:48px;margin-top:12px">Paid for by the public.</div>
+<div id=a3 class=b style="position:relative;font-size:36px;margin-top:12px;font-weight:600">Medicare, 2023: about $21 billion to train new doctors.</div>
+<div id=a4 class=t style="position:relative;font-size:60px;margin-top:16px;color:${C.coral}">A ladder bolted to the wall.</div></div>
+<div id=b style="position:absolute;left:170px;top:240px;width:800px"><div class=k>Software · law · accounting · finance</div>
+<div id=b1 class=t style="position:relative;font-size:48px;margin-top:20px">No required training. No one paying for it.</div>
+<div id=b2 class=t style="position:relative;font-size:48px;margin-top:12px">The ladder only exists if companies hire beginners.</div>
+<div id=b3 class=t style="position:relative;font-size:60px;margin-top:16px;color:${C.coral}">Right now, they're not.</div></div>
+<div id=sa class=src>CONGRESSIONAL RESEARCH SERVICE · MEDICARE GRADUATE MEDICAL EDUCATION · FY2023</div>`;
+await document.fonts.ready;
+window.renderAt=t=>{
+ for(let i=0;i<5;i++){const k=back(T.bolt+i*.08,T.bolt+.3+i*.08,t);tr('bo'+i,`translate(1190,${360+i*120}) scale(${Math.max(.001,k)}) translate(-1190,${-(360+i*120)})`);}
+ const l2=ss(T.sw-.3,T.sw+.4,t);$('L2').style.opacity=l2;$('ol').style.opacity=l2;
+ for(let i=0;i<4;i++){const f=ss(T.not+(3-i)*.18,T.not+.9+(3-i)*.18,t);const e=$('L2r'+i);e.setAttribute('fill',f>0?C.coral:C.wood);
+  const y=900-i*70-40;e.setAttribute('transform',`translate(0,${f*(930-y)}) rotate(${f*(i%2?14:-12)} ${1630} ${y})`);}
+ op('a',ss(.2,.7,t)*(1-ss(T.sw-.6,T.sw-.1,t)));for(const [id,a] of [['a1',T.yrs],['a2',T.pub],['a3',T.med],['a4',T.bolt]])rise(id,ss(a,a+.4,t),20);
+ op('sa',.55*ss(T.med,T.med+.6,t)*(1-ss(T.sw-.6,T.sw-.1,t)));
+ op('b',ss(T.sw,T.sw+.5,t));for(const [id,a] of [['b1',T.sw+.3],['b2',T.only],['b3',T.not]])rise(id,ss(a,a+.4,t),20);};
+window.ready=1;
+</script></body></html>

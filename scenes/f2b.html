@@ -1,0 +1,31 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,fig,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({count:5.5,share:16.6,nov:18.8,g:30,q:36.6,end:43});
+const N=1424,CO=48,X0=1010,Y0=220,dx=17,dy=24;
+let g='';for(let i=0;i<N;i++){const x=X0+(i%CO)*dx,y=Y0+Math.floor(i/CO)*dy;g+=`<use id=m${i} href="#pf" x="${x}" y="${y}" opacity="0"/>`;}
+const row=(n,hot,id)=>{let s='';for(let i=0;i<n;i++)s+=`<g id=${id}${i}>${fig(0,0,3.2,i==hot?C.coral:C.navy)}</g>`;return s;};
+$('s').innerHTML=DEFS.replace('</defs>',`<symbol id=pf overflow=visible><circle cx="6" cy="5" r="4.2" fill="${C.navy}"/><path d="M1 22 L1.5 11 Q6 8.5 10.5 11 L11 22Z" fill="${C.navy}"/></symbol></defs>`)+BG+
+`<g id=crowd><g filter="url(#sh)"><rect x="${X0-28}" y="${Y0-26}" width="${CO*dx+44}" height="${Math.ceil(N/CO)*dy+30}" rx="12" fill="${C.paper}" filter="url(#torn2)"/></g><g id=men>${g}</g></g>
+<g id=r5 filter="url(#sh)">${row(5,2,'ra')}</g><g id=r4 filter="url(#sh)">${row(4,1,'rb')}</g>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:240px;width:780px"><div class=k style="line-height:1.4">Job cuts US employers blamed on AI · Jan–Nov 2026</div><div id=n class=t style="position:relative;font-size:140px;margin-top:14px">0</div>
+<div class=b style="position:relative;font-size:28px;margin-top:12px;font-weight:600;opacity:.7">each figure = 100 jobs</div></div>
+<div id=b style="position:absolute;left:170px;top:240px;width:820px"><div class=k>Share of all announced cuts</div><div class=t style="position:relative;font-size:60px;margin-top:20px">About <span style="color:${C.coral}">1 in 5</span> this year.</div>
+<div id=b2 class=t style="position:relative;font-size:60px;margin-top:14px">In November, <span style="color:${C.coral}">more than 1 in 4.</span></div></div>
+<div id=c style="position:absolute;left:170px;top:240px;width:820px"><div class=k>In the government job data</div><div class=t style="position:relative;font-size:60px;margin-top:20px">Mostly, they can't be found.</div></div>
+<div id=e style="position:absolute;left:170px;top:240px;width:820px"><div class=k>So, a simpler question</div><div class=t style="position:relative;font-size:60px;margin-top:20px">Does AI even make programmers faster?</div></div>
+<div id=src class=src>CHALLENGER, GRAY &amp; CHRISTMAS JOB CUTS REPORTS, 2026</div>`;
+await document.fonts.ready;
+window.renderAt=t=>{
+ const grow=ss(.3,T.count,t);
+ for(let i=0;i<N;i++){const k=ss((i/N)*T.count,(i/N)*T.count+.4,t);const e=$('m'+i);e.setAttribute('opacity',k);e.setAttribute('transform',`translate(0,${(1-k)*-30})`);}
+ $('n').textContent=Math.round(142393*grow).toLocaleString('en-US');
+ const sh=ss(T.share-.4,T.share+.4,t),nv=ss(T.nov-.3,T.nov+.4,t),gh=ss(T.g,T.g+2.5,t);
+ const away=sh*(1-ss(T.g-.6,T.g,t));tr('crowd',`translate(0,${away*1000})`);$('men').style.opacity=lerp(1,.12,gh);
+ for(let i=0;i<5;i++){const k=back(T.share+i*.12,T.share+i*.12+.5,t);tr('ra'+i,`translate(${1150+i*150},${lerp(780,760,nv)}) scale(${Math.max(.001,k)*(nv>0?lerp(1,.0001,nv):1)})`);}
+ for(let i=0;i<4;i++){const k=back(T.nov+i*.12,T.nov+i*.12+.5,t);tr('rb'+i,`translate(${1225+i*150},760) scale(${Math.max(.001,k)})`);}
+ const rows=1-ss(T.g-.6,T.g-.1,t);$('r5').style.opacity=rows;$('r4').style.opacity=rows;
+ op('a',ss(.2,.8,t)*(1-ss(T.share-.5,T.share,t)));op('b',ss(T.share+.2,T.share+.8,t)*(1-ss(T.g-.6,T.g-.1,t)));rise('b2',nv,20);
+ rise('c',ss(T.g+.2,T.g+.9,t)*(1-ss(T.q-.5,T.q,t)),30);rise('e',ss(T.q+.1,T.q+.8,t),30);op('src',.55*ss(.5,1.1,t)*(1-ss(T.g-.6,T.g,t)));};
+window.ready=1;
+</script></body></html>

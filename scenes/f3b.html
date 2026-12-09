@@ -1,0 +1,24 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,fig,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({miss:11.1,oct:17.9,old:23.4,fine:26.8,d:28.4});
+const order=[...Array(100).keys()].sort((a,b)=>((a*61)%100)-((b*61)%100));const miss=order.slice(0,19);const ms=new Set(miss);
+let y='',o='';for(let i=0;i<100;i++){const x=1090+(i%10)*72,yy=370+Math.floor(i/10)*60;y+=`<g id=y${i} transform="translate(${x},${yy})">${fig(0,0,.72,C.navy)}</g>`;o+=`<g transform="translate(${x},${yy})">${fig(0,0,.72,C.navy)}</g>`;}
+$('s').innerHTML=DEFS+BG+`<g id=yg><g filter="url(#sh)"><rect x="1010" y="230" width="790" height="720" rx="14" fill="${C.paper}" filter="url(#torn2)"/></g><text x="1040" y="275" font-family="Inter" font-weight="800" font-size="22" letter-spacing="4" fill="#b8563a">AGED 22–25</text>${y}</g>
+<g id=og><g filter="url(#sh)"><rect x="1010" y="230" width="790" height="720" rx="14" fill="${C.paper}" filter="url(#torn2)"/></g><text x="1040" y="275" font-family="Inter" font-weight="800" font-size="22" letter-spacing="4" fill="${C.navy}" opacity=".7">OLDER WORKERS</text>${o}</g>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:230px;width:800px"><div class=k style="line-height:1.4">Workers aged 22–25 · jobs most exposed to AI</div>
+<div id=a0 class=b style="position:absolute;font-size:50px;line-height:1.2;margin-top:20px;font-weight:700;width:780px">Payroll records for millions of American workers.</div>
+<div id=a1 class=t style="position:relative;font-size:60px;margin-top:20px">By June: <span style="color:${C.coral}">nearly 1 in 5</span> fewer than there should have been.</div>
+<div id=a2 class=b style="position:relative;font-size:38px;line-height:1.25;margin-top:26px;font-weight:600">October: down another 4% on a year earlier.</div></div>
+<div id=b style="position:absolute;left:170px;top:230px;width:800px"><div class=k>Older workers · the same jobs</div><div id=b1 class=t style="position:relative;font-size:130px;margin-top:20px">Fine.</div></div>
+<div id=src class=src>STANFORD DIGITAL ECONOMY LAB · ADP PAYROLL RECORDS · 2026</div>`;
+await document.fonts.ready;
+window.renderAt=t=>{
+ for(let i=0;i<100;i++){const k=back(.1+i*.01,.5+i*.01,t);const x=1090+(i%10)*72,yy=370+Math.floor(i/10)*60;let dy=0,o2=ss(.1+i*.01,.3+i*.01,t),col=C.navy;
+  if(ms.has(i)){const j=miss.indexOf(i);const a=ss(T.miss+j*.06,T.miss+.5+j*.06,t),f=ss(T.miss+1.6+j*.05,T.miss+3.2+j*.05,t);if(a>.5)col=C.coral;o2*=lerp(1,.16,f);dy=-f*24;}
+  const e=$('y'+i);e.setAttribute('transform',`translate(${x},${yy+dy}) scale(${Math.max(.001,k)})`);e.style.opacity=o2;e.querySelectorAll('circle,path').forEach(p=>p.setAttribute('fill',col));}
+ const p=ss(T.old-.8,T.old+1.0,t);tr('yg',`translate(${-p*1900},0)`);tr('og',`translate(${(1-p)*1900},0)`);
+ op('a',ss(.3,1,t)*(1-ss(T.old-.8,T.old-.3,t)));op('a0',1-ss(T.miss-.4,T.miss,t));rise('a1',ss(T.miss,T.miss+.5,t),20);rise('a2',ss(T.oct,T.oct+.6,t),20);
+ op('b',ss(T.old+.6,T.old+1.2,t));rise('b1',ss(T.fine,T.fine+.3,t),20);op('src',.55*ss(.8,1.5,t)*(1-ss(T.old-.8,T.old-.3,t)));};
+window.ready=1;
+</script></body></html>

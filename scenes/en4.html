@@ -1,0 +1,31 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,fig,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({n:8.48,scan:11.78,chg:16.04,res:20.97,j1:22.45,j2:26.53,j3:31.4,fewer:39.44,d:42.6});
+const blame=[7,6,9],names=['NO AI','AI MISSED IT','AI CAUGHT IT'];let s='';
+for(let b=0;b<3;b++){const x0=1010+b*290;
+ s+=`<g id=bx${b}><g filter="url(#sh)"><rect x="${x0}" y="430" width="250" height="300" rx="8" fill="${C.paper}" filter="url(#torn2)"/></g>`;
+ for(let i=0;i<12;i++){s+=`<g id=jr${b}_${i}>${fig(x0+40+(i%4)*57,520+Math.floor(i/4)*86,.95,C.navy)}</g>`;}
+ s+=`<text x="${x0+125}" y="790" text-anchor="middle" font-family="Archivo Black" font-size="24" fill="${C.navy}">${names[b]}</text></g>`;}
+$('s').innerHTML=DEFS+BG+s;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:240px;width:780px"><div class=k>Brown University · mock malpractice trial</div>
+<div id=a1 class=t style="position:relative;font-size:54px;margin-top:20px">About 1,300 jurors.</div>
+<div id=a2 class=t style="position:relative;font-size:54px;margin-top:12px">Same scan. Same missed brain bleed.</div>
+<div id=a3 class=t style="position:relative;font-size:54px;margin-top:12px">Only change: <span style="color:${C.coral}">what the AI did.</span></div></div>
+<div id=b style="position:absolute;left:170px;top:240px;width:780px"><div class=k>Who blamed the doctor?</div>
+<div id=b1 class=t style="position:relative;font-size:44px;margin-top:20px">No AI: about half.</div>
+<div id=b2 class=t style="position:relative;font-size:44px;margin-top:12px">AI missed it too: about half.</div>
+<div id=b3 class=t style="position:relative;font-size:44px;margin-top:12px">AI caught it, doctor overruled:<br><span style="color:${C.coral};font-size:64px">nearly 3 in 4.</span></div>
+<div id=b4 class=t style="position:relative;font-size:60px;margin-top:30px">Now imagine <span style="color:${C.coral}">fewer experts.</span></div></div>
+<div id=sb class=src>BERNSTEIN ET AL. · NEJM AI · 2025</div>`;
+await document.fonts.ready;
+const col=(id,c)=>$(id).querySelectorAll('circle,path').forEach(q=>q.setAttribute('fill',c));
+const tj=['j1','j2','j3'];
+window.renderAt=t=>{
+ for(let b=0;b<3;b++){const k=back(T.n+b*.15,T.n+.6+b*.15,t);const x=1135+b*290;tr('bx'+b,`translate(${x},600) scale(${Math.max(.001,k)}) translate(${-x},-600)`);
+  for(let i=0;i<12;i++)col(`jr${b}_${i}`,i<blame[b]&&t>T[tj[b]]+i*.06?C.coral:C.navy);}
+ op('a',ss(.2,.7,t)*(1-ss(T.res-.5,T.res,t)));for(const [id,a] of [['a1',T.n],['a2',T.scan],['a3',T.chg]])rise(id,ss(a,a+.4,t),20);
+ op('b',ss(T.res,T.res+.5,t));for(const [id,a] of [['b1',T.j1],['b2',T.j2],['b3',T.j3],['b4',T.fewer]])rise(id,ss(a,a+.4,t),20);
+ op('sb',.55*ss(T.n,T.n+.6,t));};
+window.ready=1;
+</script></body></html>

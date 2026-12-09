@@ -1,0 +1,27 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,fig,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({kick:1.47,work:3.11,out:6.4,older:9.14,school:11.28,d:14.07});
+let p='';const P0=[],P1=[];
+for(let i=0;i<100;i++){const grp=i<78?0:i<83?1:2;const mix=(i*37)%100;P0.push([1060+(mix%10)*72,360+Math.floor(mix/10)*60]);
+ const j=grp==0?i:grp==1?i-78:i-83;P1.push(grp==0?[1000+(j%13)*58,330+Math.floor(j/13)*62]:grp==1?[1000+j*58,820]:[1360+(j%9)*52,790+Math.floor(j/9)*62]);
+ p+=`<g id=p${i}>${fig(0,0,.7,C.navy)}</g>`;}
+$('s').innerHTML=DEFS+BG+`<g filter="url(#sh)"><rect x="950" y="250" width="870" height="720" rx="14" fill="${C.paper}" filter="url(#torn2)"/></g>${p}`;
+$('h').innerHTML=`<div id=a class=t style="left:170px;top:240px;width:800px;font-size:76px">What we did find is quieter.</div>
+<div id=b style="position:absolute;left:170px;top:240px;width:760px"><div class=k>Graduates aged 22–25, 2026</div>
+<div id=b1 class=t style="position:relative;font-size:48px;margin-top:20px">Working: 78 in 100.<span class=b style="position:relative;font-size:34px;font-weight:600;opacity:.7"> 2019: 79.</span></div>
+<div id=b2 class=t style="position:relative;font-size:48px;margin-top:12px">Out of work: <span style="color:${C.coral}">more than in 2019.</span></div>
+<div id=b3 class=b style="position:relative;font-size:34px;margin-top:10px;font-weight:600">So are older graduates.</div>
+<div id=b4 class=t style="position:relative;font-size:48px;margin-top:16px">Back in school: a few more.</div></div>
+<div id=src class=src>OUR ANALYSIS · US CENSUS BUREAU, CURRENT POPULATION SURVEY · FEB–SEP 2019 AND 2026</div>`;
+await document.fonts.ready;
+window.renderAt=t=>{
+ const sort=ss(T.work-.4,T.work+1.0,t);
+ for(let i=0;i<100;i++){const grp=i<78?0:i<83?1:2;const k=back(.05+i*.006,.4+i*.006,t);let x=lerp(P0[i][0],P1[i][0],sort),y=lerp(P0[i][1],P1[i][1],sort);
+  if(grp==1)y-=ss(T.out,T.out+.4,t)*14*(1-ss(T.out+.4,T.out+.9,t));
+  const col=grp==1&&t>T.out?C.coral:grp==2&&t>T.school-.1?C.sky:C.navy;const e=$('p'+i);
+  e.setAttribute('transform',`translate(${x},${y+40}) scale(${Math.max(.001,k)})`);e.querySelectorAll('circle,path').forEach(q=>q.setAttribute('fill',col));}
+ op('a',ss(0,.4,t)*(1-ss(T.kick-.4,T.kick,t)));op('b',ss(T.kick,T.kick+.4,t));
+ for(const [id,tt] of [['b1',T.work],['b2',T.out],['b3',T.older],['b4',T.school]])rise(id,ss(tt,tt+.4,t),20);op('src',.55*ss(T.work,T.work+.6,t));};
+window.ready=1;
+</script></body></html>

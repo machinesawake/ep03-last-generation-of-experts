@@ -1,0 +1,20 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,folder,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({l1:1.85,l2:3.83,file4:12.47,title:27.02,out:30.62,d:32.52});
+const F=[['RADIOLOGISTS',1],['CODERS',2],['GRADUATES',3],['2036',4]];
+$('s').innerHTML=DEFS+BG+`<g id=fs>${F.map(([n,k],i)=>`<g id=f${i}>${folder(n,k,i==3?'#ffe2d6':'#fff7e8')}</g>`).join('')}</g>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:240px;width:1500px"><div class=k>What we found</div>
+<div id=a1 class=t style="position:relative;font-size:64px;margin-top:20px">AI didn't replace the experts.</div>
+<div id=a2 class=t style="position:relative;font-size:64px;margin-top:12px;color:${C.coral}">It's replacing the way we make them.</div></div>
+<div id=c class=t style="left:0;right:0;top:440px;text-align:center;font-size:104px">The Last Generation<br>of Experts?</div>`;
+await document.fonts.ready;
+window.renderAt=t=>{
+ for(let i=0;i<3;i++){const k=back(.1+i*.15,.8+i*.15,t);tr('f'+i,`translate(${170+i*400},${lerp(1200,560,k)}) rotate(${(i-1)*2.5})`);}
+ const s4=back(T.file4,T.file4+1.0,t);tr('f3',`translate(${lerp(2100,1370,s4)},560) rotate(4)`);
+ const ti=ss(T.title-.8,T.title+.6,t);op('fs',1-.85*ti);
+ op('a',ss(.2,.7,t)*(1-ss(T.title-.8,T.title-.2,t)));rise('a1',ss(T.l1,T.l1+.4,t),20);rise('a2',ss(T.l2,T.l2+.4,t),20);
+ op('c',ss(T.title,T.title+1.2,t)*(1-ss(T.out,T.out+1.5,t)));
+ document.body.style.background='#f2e6d0';};
+window.ready=1;
+</script></body></html>

@@ -1,0 +1,23 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,fig,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({shut:1.06,rates:2.4,but:10.5,d:16.95});
+let ins='';for(let i=0;i<10;i++)ins+=fig(1110+i*70,560+(i%2)*14,1.15,C.navy);
+let q='';for(let i=0;i<8;i++)q+=`<g id=q${i}>${fig(0,0,1.5,C.coral)}</g>`;
+$('s').innerHTML=DEFS+BG+`<g filter="url(#sh)"><rect x="1040" y="300" width="780" height="620" rx="8" fill="${C.teal}" filter="url(#torn2)"/><path d="M1010 310 L1430 170 L1850 310Z" fill="${C.navy}" filter="url(#torn2)"/></g>
+<rect x="1090" y="440" width="680" height="160" rx="10" fill="#e9dcc2"/>${ins}
+<text x="1430" y="400" text-anchor="middle" font-family="Archivo Black" font-size="34" fill="${C.paper}">THE JOB</text>
+<rect x="1360" y="680" width="150" height="240" fill="#3c2a1c"/>
+<g id=door filter="url(#sh)"><rect x="1360" y="680" width="150" height="240" fill="${C.wood}" filter="url(#torn2)"/><circle cx="1490" cy="800" r="9" fill="${C.navy}"/></g>
+<g filter="url(#sh)"><rect x="-20" y="920" width="1960" height="200" fill="${C.mustard}" filter="url(#torn)"/></g>${q}`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:240px;width:850px"><div class=t style="position:relative;font-size:70px">Nobody was fired.</div><div id=a2 class=t style="position:relative;font-size:70px;color:${C.coral};margin-top:8px">They just weren't hired.</div></div>
+<div id=b style="position:absolute;left:170px;top:240px;width:820px"><div class=k>The other suspect</div><div class=t style="position:relative;font-size:68px;margin-top:20px">High interest rates.</div>
+<div class=b style="position:relative;font-size:40px;line-height:1.25;margin-top:22px;font-weight:600">They slowed hiring at exactly the same time.</div></div>
+<div id=c style="position:absolute;left:170px;top:240px;width:820px"><div class=k>But</div><div class=t style="position:relative;font-size:60px;margin-top:20px">They don't explain why older workers, in the same jobs, <span style="color:${C.coral}">were untouched.</span></div></div>`;
+await document.fonts.ready;
+window.renderAt=t=>{
+ const c=ss(T.shut,T.shut+.5,t);$('door').setAttribute('transform',`translate(1360,0) scale(${lerp(.08,1,c)},1) translate(-1360,0)`);
+ for(let i=0;i<8;i++){const bob=Math.abs(Math.sin(t*5+i))*5*(1-c);tr('q'+i,`translate(${1300-i*130+lerp(80,0,c)},${960-bob})`);}
+ op('a',ss(0,.4,t)*(1-ss(T.rates-.5,T.rates,t)));rise('a2',ss(T.shut,T.shut+.4,t),20);rise('b',ss(T.rates,T.rates+.6,t)*(1-ss(T.but-.5,T.but,t)),30);rise('c',ss(T.but,T.but+.6,t),30);};
+window.ready=1;
+</script></body></html>

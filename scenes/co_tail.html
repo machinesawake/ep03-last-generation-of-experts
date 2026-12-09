@@ -1,0 +1,36 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href=fonts.css>
+<style>*{margin:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#f2e6d0}
+.t{position:absolute;font-family:'Archivo Black';color:#20313b}.b{position:absolute;font-family:Inter;color:#20313b}
+.grain{position:absolute;inset:0;opacity:.35;pointer-events:none;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .12 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}</style></head><body>
+<svg id=s width=1920 height=1080 style="position:absolute;left:0;top:0"></svg><div class=grain></div>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,folder} from './paper.js';
+const P=new URLSearchParams(location.search);const T=Object.assign({ten:1.7,dead:4.4,so:5.6,files:6.6,checked:10.2,d:14.6},JSON.parse(P.get('t')||'{}'));
+const S=document.getElementById('s');
+const years=[...Array(11)].map((_,i)=>2016+i);
+let h=DEFS+BG;
+h+=`<g id=strip><g filter="url(#sh)"><rect x="-40" y="520" width="2000" height="120" fill="${C.mustard}" filter="url(#torn)"/></g>`;
+years.forEach((y,i)=>{h+=`<g id=y${i} transform="translate(${130+i*166},580)"><g filter="url(#sh)"><rect x="-62" y="-36" width="124" height="72" rx="6" fill="${i==0?C.coral:(i==10?C.navy:C.paper)}" filter="url(#torn2)"/></g><text x="0" y="12" text-anchor="middle" font-family="Archivo Black" font-size="30" fill="${i==10?C.paper:C.navy}">${y}</text></g>`;});
+h+=`<g id=f5 transform="translate(960,470)"><g filter="url(#sh)"><path d="M-4 0 L-4 -120 L120 -120 L100 -90 L120 -60 L-4 -60" fill="${C.sky}"/></g><rect x="-6" y="-125" width="8" height="135" fill="${C.wood}"/><text x="14" y="-80" font-family="Archivo Black" font-size="26" fill="${C.navy}">5?</text></g>`;
+h+=`<g id=f10 transform="translate(1790,470)"><g filter="url(#sh)"><path d="M-4 0 L-4 -120 L120 -120 L100 -90 L120 -60 L-4 -60" fill="${C.coral}"/></g><rect x="-6" y="-125" width="8" height="135" fill="${C.wood}"/><text x="14" y="-80" font-family="Archivo Black" font-size="26" fill="${C.navy}">10</text></g>`;
+h+=`<g id=warn transform="translate(130,700)"><g filter="url(#sh)"><rect x="-70" y="0" width="420" height="60" rx="30" fill="${C.paper}"/></g><text x="-40" y="40" font-family="Inter" font-weight="700" font-size="26" fill="${C.navy}">Hinton's warning</text></g>`;
+h+=`<g id=stamp transform="translate(1660,760)"><g filter="url(#sh)"><rect x="-190" y="-60" width="380" height="120" rx="10" fill="${C.coral}" filter="url(#torn2)"/></g><text x="0" y="16" text-anchor="middle" font-family="Archivo Black" font-size="44" fill="${C.paper}">DEADLINE</text></g></g>`;
+h+=`<g id=hd><text x="130" y="300" font-family="Archivo Black" font-size="72" fill="${C.navy}">Hinton's deadline</text><text x="134" y="360" font-family="Inter" font-size="34" fill="${C.navy}">"Five years... it might be ten."</text></g>`;
+h+=`<g id=files>`+['RADIOLOGISTS','CODERS','GRADUATES'].map((l,i)=>`<g id=fl${i}>${folder(l,i+1)}</g>`).join('')+`</g>`;
+h+=`<g id=title><g filter="url(#sh)"><rect x="260" y="230" width="1400" height="560" rx="14" fill="${C.paper}" filter="url(#torn)"/></g>
+<text x="960" y="360" text-anchor="middle" font-family="Inter" font-weight="700" font-size="26" letter-spacing="8" fill="#b8563a">MACHINES AWAKE · AN INVESTIGATION</text>
+<text x="960" y="520" text-anchor="middle" font-family="Archivo Black" font-size="104" fill="${C.navy}">The Last Generation</text><text x="960" y="650" text-anchor="middle" font-family="Archivo Black" font-size="104" fill="${C.navy}">of Experts?</text></g>`;
+S.innerHTML=h;
+const g=id=>document.getElementById(id);
+window.renderAt=t=>{
+ years.forEach((y,i)=>{const s=.15+i*.09;const k=back(s,s+.45,t);g('y'+i).setAttribute('transform',`translate(${130+i*166},${580+(1-k)*-60}) scale(${Math.max(.001,k)})`);g('y'+i).style.opacity=ss(s,s+.2,t);});
+ const w=back(.3,.9,t);g('warn').style.opacity=ss(.3,.6,t);
+ const f5=back(.9,1.4,t);g('f5').setAttribute('transform',`translate(960,470) scale(1,${Math.max(.001,f5)})`);
+ const f10=back(T.ten-.1,T.ten+.45,t);g('f10').setAttribute('transform',`translate(1790,470) scale(1,${Math.max(.001,f10)})`);
+ const st=ss(T.dead-.35,T.dead,t);g('stamp').setAttribute('transform',`translate(1660,${lerp(380,760,st)}) rotate(${lerp(-25,-6,st)}) scale(${lerp(1.6,1,st)})`);g('stamp').style.opacity=ss(T.dead-.4,T.dead-.3,t);
+ const out=ss(T.so,T.so+.7,t);g('hd').style.opacity=ss(.1,.5,t)*(1-ss(T.so,T.so+.4,t));g('strip').setAttribute('transform',`translate(0,${out*1000})`);
+ [0,1,2].forEach(i=>{const s=T.files+i*.45;const k=back(s,s+.6,t);g('fl'+i).setAttribute('transform',`translate(${330+i*480},${lerp(-600,300,k)}) rotate(${lerp(-12,[-3,2,-1][i],k)}) scale(1.4)`);});
+ const ti=back(T.checked,T.checked+.7,t);g('title').setAttribute('transform',`translate(0,${(1-ti)*900})`);g('title').style.opacity=ss(T.checked,T.checked+.1,t);
+};
+window.ready=1;
+</script></body></html>

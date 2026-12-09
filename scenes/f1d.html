@@ -1,0 +1,30 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({d:13.99,mayo:4.3});
+const N=1083,CO=38,sz=17,g=4,X0=1040,Y0=250;let sq='';
+for(let i=0;i<N;i++){const x=X0+(i%CO)*(sz+g)*.94,y=Y0+Math.floor(i/CO)*(sz+g);sq+=`<rect id=q${i} x="${x}" y="${y}" width="${sz}" height="${sz}" rx="2" fill="${C.navy}" opacity="0"/>`;}
+$('s').innerHTML=DEFS+BG+`<g id=grid><g filter="url(#sh)"><rect x="${X0-30}" y="${Y0-30}" width="${CO*(sz+g)*.94+52}" height="${Math.ceil(N/CO)*(sz+g)+56}" rx="12" fill="${C.paper}" filter="url(#torn2)"/></g>${sq}</g>
+<g id=bars><line x1="1000" y1="900" x2="1800" y2="900" stroke="${C.navy}" stroke-width="5"/>
+<g filter="url(#sh)"><rect id=b1 x="1080" y="900" width="260" height="0" fill="${C.paper}" filter="url(#torn2)"/><rect id=b2 x="1440" y="900" width="260" height="0" fill="${C.coral}" filter="url(#torn2)"/></g>
+<text id=y1 x="1210" y="0" text-anchor="middle" font-family="Archivo Black" font-size="40" fill="${C.navy}">2016</text>
+<text id=y2 x="1570" y="0" text-anchor="middle" font-family="Archivo Black" font-size="40" fill="${C.navy}">2025</text></g>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:250px;width:800px"><div class=k>The 2026 match</div><div class=t style="position:relative;font-size:170px;margin-top:10px;color:${C.coral}">1,083</div>
+<div class=b style="position:relative;font-size:44px;line-height:1.25;margin-top:16px;font-weight:700">radiology training places.<br>A record.</div></div>
+<div id=b style="position:absolute;left:170px;top:250px;width:800px"><div class=k>Mayo Clinic radiologists</div><div class=t style="position:relative;font-size:76px;margin-top:20px">More than half<br>as many again.</div>
+<div class=b style="position:relative;font-size:40px;margin-top:22px;font-weight:600">Up 55% since Hinton's warning.</div></div>
+<div id=src class=src>NRMP MAIN RESIDENCY MATCH 2026 · MAYO CLINIC VIA THE NEW YORK TIMES, 2025</div>`;
+await document.fonts.ready;
+const H0=300,H1=H0*1.55;
+window.renderAt=t=>{
+ const m=ss(T.mayo-.5,T.mayo+.1,t);const shown=N*ss(.3,2.6,t);
+ for(let i=0;i<N;i++)$('q'+i).setAttribute('opacity',i<shown?1:0);
+ tr('grid',`translate(0,${m*1100})`);$('grid').style.display=m>=1?'none':'';
+ const g1=back(T.mayo+.2,T.mayo+1.2,t),g2=back(T.mayo+1.2,T.mayo+2.8,t);
+ const h1=Math.max(0,H0*g1),h2=Math.max(0,H1*g2);
+ $('b1').setAttribute('y',900-h1);$('b1').setAttribute('height',h1);$('b2').setAttribute('y',900-h2);$('b2').setAttribute('height',h2);
+ $('y1').setAttribute('y',900-h1-22);$('y2').setAttribute('y',900-h2-22);$('y1').style.opacity=ss(T.mayo+.2,T.mayo+.6,t);$('y2').style.opacity=ss(T.mayo+1.2,T.mayo+1.6,t);
+ $('bars').style.opacity=ss(T.mayo,T.mayo+.2,t);
+ op('a',ss(.4,1.1,t)*(1-ss(T.mayo-.6,T.mayo,t)));rise('b',ss(T.mayo+.4,T.mayo+1.1,t),30);op('src',.55*ss(1,1.6,t));};
+window.ready=1;
+</script></body></html>

@@ -1,0 +1,38 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href=fonts.css>
+<style>*{margin:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#f2e6d0}
+.tag{position:absolute;font-family:'Archivo Black';color:#20313b}
+</style></head><body>
+<svg id=s style="position:absolute;left:0;top:0" width=1920 height=1080>
+<defs><filter id="sh"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#5a3a1a" flood-opacity=".35"/></filter>
+<filter id="torn"><feTurbulence baseFrequency=".05" numOctaves="3" seed="5"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter>
+<filter id="torn2"><feTurbulence baseFrequency=".09" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+<pattern id="grain" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" fill="transparent"/></pattern></defs>
+<g id=bg></g><g id=mat></g></svg>
+<img id=v style="position:absolute;object-fit:cover">
+<svg id=s2 style="position:absolute;left:0;top:0" width=1920 height=1080><g id=top></g></svg>
+<div id=cr class=tag></div>
+<script>
+const P=new URLSearchParams(location.search),k=P.get('k')||'wide';
+const bg=document.getElementById('bg'),mat=document.getElementById('mat'),topg=document.getElementById('top'),v=document.getElementById('v'),cr=document.getElementById('cr');
+if(P.get('img'))v.src=P.get('img');else{v.style.background='#00ff00';}
+bg.innerHTML=`<g filter="url(#sh)"><path d="M0 0 L1920 0 L1920 120 C1500 160 900 95 0 140Z" fill="#7cc4b6" filter="url(#torn)"/></g>
+<g filter="url(#sh)"><circle cx="1830" cy="1010" r="210" fill="#ffc94d" filter="url(#torn)"/></g>
+<g filter="url(#sh)"><path d="M0 1080 L0 960 C 300 930 600 990 900 975 L900 1080Z" fill="#ff6b4a" filter="url(#torn)"/></g>`;
+let W,H,X,Y;
+if(k==='wide'||k==='film'){if(k==='wide'){W=1280;H=720;X=440;Y=170;}else{W=960;H=720;X=700;Y=170;}
+ mat.innerHTML=`<g filter="url(#sh)"><rect x="${X-46}" y="${Y-46}" width="${W+92}" height="${H+92}" rx="18" fill="#fff7e8" filter="url(#torn)"/></g>
+ <rect x="${X-6}" y="${Y-6}" width="${W+12}" height="${H+12}" rx="10" fill="#20313b"/>`;
+ topg.innerHTML=`<g filter="url(#sh)"><rect x="${X-70}" y="${Y-40}" width="170" height="46" fill="#f3e3a6" opacity=".85" transform="rotate(-28 ${X} ${Y})" filter="url(#torn2)"/>
+ <rect x="${X+W-90}" y="${Y+H-10}" width="170" height="46" fill="#f3e3a6" opacity=".85" transform="rotate(-28 ${X+W} ${Y+H})" filter="url(#torn2)"/></g>
+ <g filter="url(#sh)"><path d="M120 610 L560 595 L572 745 L128 760Z" fill="#ff6b4a" filter="url(#torn2)"/></g>`;
+ cr.style.cssText='left:150px;top:628px;width:400px;font-size:30px;line-height:1.1';
+}else{W=486;H=864;X=880;Y=108;
+ mat.innerHTML=`<g filter="url(#sh)"><rect x="${X-40}" y="${Y-40}" width="${W+80}" height="${H+80}" rx="60" fill="#20313b" filter="url(#torn)"/></g>
+ <rect x="${X-4}" y="${Y-4}" width="${W+8}" height="${H+8}" rx="28" fill="#111"/>`;
+ topg.innerHTML=`<g filter="url(#sh)"><path d="M1440 520 L1830 505 L1842 655 L1448 670Z" fill="#ff6b4a" filter="url(#torn2)"/></g>`;
+ cr.style.cssText='left:1470px;top:538px;width:350px;font-size:30px;line-height:1.1';
+}
+Object.assign(v.style,{left:X+'px',top:Y+'px',width:W+'px',height:H+'px',borderRadius:(k!=='tall'?'8px':'26px')});
+cr.innerHTML=(P.get('c1')||'')+`<div style="font-family:Inter;font-weight:400;font-size:22px;margin-top:8px">${P.get('c2')||''}</div>`;
+document.fonts.ready.then(()=>{window.renderAt=()=>{};window.ready=1});
+</script></body></html>

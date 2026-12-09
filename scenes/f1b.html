@@ -1,0 +1,24 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({d:11.83});
+const R=3,K=5,W=150,H=185,GX=24,GY=26,X0=1010,Y0=250;
+let cards='';for(let r=0;r<R;r++)for(let c=0;c<K;c++){const i=r*K+c,x=X0+c*(W+GX),y=Y0+r*(H+GY);
+ let ribs='';for(let j=0;j<5;j++)ribs+=`<path d="M${x+28+j*3} ${y+62+j*22} Q${x+W/2} ${y+42+j*22} ${x+W-28-j*3} ${y+62+j*22}" stroke="#dfe9ee" stroke-opacity=".55" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ cards+=`<g id=c${i}><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="6" fill="#2c4452"/><ellipse cx="${x+W/2}" cy="${y+H/2+6}" rx="${W*.34}" ry="${H*.38}" fill="#b9dbe8" opacity=".22"/>${ribs}<rect x="${x+W/2-5}" y="${y+40}" width="10" height="${H-70}" rx="5" fill="#dfe9ee" opacity=".45"/></g>`;}
+const hit=8,hx=X0+(hit%K)*(W+GX)+W/2+18,hy=Y0+Math.floor(hit/K)*(H+GY)+H/2+20;
+$('s').innerHTML=DEFS+BG+`<g filter="url(#sh)"><rect x="${X0-40}" y="${Y0-40}" width="${K*(W+GX)-GX+80}" height="${R*(H+GY)-GY+80}" rx="14" fill="${C.navy}" filter="url(#torn2)"/></g>${cards}
+<rect id=bar x="0" y="${Y0-14}" width="12" height="${R*(H+GY)-GY+28}" rx="6" fill="${C.mustard}"/>
+<circle id=ring cx="${hx}" cy="${hy}" r="52" fill="none" stroke="${C.coral}" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-80 ${hx} ${hy})"/>
+<g filter="url(#sh)"><path d="M1920 1080 L1920 940 C1600 910 1300 980 1000 970 L900 1080Z" fill="${C.coral}" filter="url(#torn)"/></g>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:300px;width:800px"><div class=k>What a radiologist does</div><div class=t style="position:relative;font-size:58px;margin-top:20px">Look at the picture.<br>Find what's wrong.</div></div>`;
+await document.fonts.ready;
+const span=K*(W+GX)-GX;
+window.renderAt=t=>{
+ const sx=X0-20+((t*0.22)%1)*(span+40);$('bar').setAttribute('x',sx-6);
+ for(let i=0;i<R*K;i++){const x=X0+(i%K)*(W+GX)+W/2;const near=Math.max(0,1-Math.abs(x-sx)/120);$('c'+i).style.filter=`brightness(${1+near*.35})`;
+   const k=back(.1+i*.04,.5+i*.04,t);const cx=x,cy=Y0+Math.floor(i/K)*(H+GY)+H/2;$('c'+i).setAttribute('transform',`translate(${cx},${cy}) scale(${Math.max(.001,k)}) translate(${-cx},${-cy})`);}
+ const on=ss(T.d*.55,T.d*.55+.6,t);$('ring').setAttribute('stroke-dashoffset',100-100*on);$('ring').style.opacity=on>0?1:0;
+ rise('a',ss(.4,1.2,t),30);};
+window.ready=1;
+</script></body></html>

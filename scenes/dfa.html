@@ -1,0 +1,30 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,fig,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({y08:4.22,y22:9.12,nex:11.2,car:13.36,li:15.57,ai:20.37,con:21.38,ann:23.22,dc:24.51,d:27.0});
+let tiles='';for(let r=0;r<5;r++)for(let c=0;c<4;c++){const i=r*4+c;tiles+=`<rect id=t${i} x="${1225+c*62}" y="${330+r*66}" width="48" height="48" rx="12" fill="${[C.coral,C.mustard,C.teal,C.sky][(i*7)%4]}"/>`;}
+let ppl='';for(let i=0;i<54;i++)ppl+=`<g id=p${i}>${fig(0,0,1.05,C.navy)}</g>`;
+$('s').innerHTML=DEFS+BG+`<g id=phone><g filter="url(#sh)"><rect x="1190" y="260" width="300" height="470" rx="40" fill="${C.navy}"/></g><rect x="1206" y="300" width="268" height="390" rx="12" fill="${C.paper}"/>${tiles}</g>
+<g filter="url(#sh)">${ppl}</g>`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:240px;width:820px"><div class=k>The last tech boom</div>
+<div id=a1 class=t style="position:relative;font-size:48px;margin-top:20px">2008: the App Store opens.</div>
+<div id=a2 class=t style="position:relative;font-size:48px;margin-top:12px">2022: about <span style="color:${C.coral}">2.5 million</span> US jobs.</div>
+<div id=a3 class=b style="position:relative;font-size:38px;margin-top:18px;font-weight:600">Jobs that didn't exist before.</div>
+<div id=a4 class=t style="position:relative;font-size:48px;margin-top:12px;color:${C.coral}">They became careers.</div></div>
+<div id=b style="position:absolute;left:170px;top:240px;width:820px"><div class=k>Fastest-growing jobs · LinkedIn · 2026</div>
+${['AI engineer','AI consultants','Data annotators','Data-centre technicians'].map((s,i)=>`<div id=b${i+1} class=t style="position:relative;font-size:50px;margin-top:${i?10:20}px"><span class=pill style="font-family:'Archivo Black'">${s}</span></div>`).join('')}</div>
+<div id=sa class=src>PROGRESSIVE POLICY INSTITUTE · US APP ECONOMY · 2022 · INCLUDES INDIRECT JOBS</div><div id=sb class=src>LINKEDIN · JOBS ON THE RISE · JANUARY 2026</div>`;
+await document.fonts.ready;
+const K=[...Array(54).keys()].map(i=>((i*37)%54)/54);
+window.renderAt=t=>{
+ const ph=back(.2,1.0,t);tr('phone',`translate(1340,500) scale(${Math.max(.001,ph)}) translate(-1340,-500)`);
+ for(let i=0;i<20;i++){const a=back(T.y08+i*.04,T.y08+.35+i*.04,t);const x=1249+(i%4)*62,y=354+Math.floor(i/4)*66;tr('t'+i,`translate(${x},${y}) scale(${Math.max(.001,a)}) translate(${-x},${-y})`);}
+ const grow=ss(T.y08+.4,T.y22+.8,t);
+ for(let i=0;i<54;i++){const a=back(K[i]*.95,K[i]*.95+.05,grow);const row=Math.floor(i/9),col=i%9;const x=1020+col*80+(row%2)*40,y=790+row*40;
+  const e=$('p'+i);e.setAttribute('transform',`translate(${x},${y}) scale(${Math.max(.001,a)*1.0})`);e.style.opacity=a>0?1:0;
+  const car=t>T.car+K[i]*.6;e.querySelectorAll('circle,path').forEach(q=>q.setAttribute('fill',car?C.coral:C.navy));}
+ op('a',ss(0,.5,t)*(1-ss(T.li-.5,T.li,t)));for(const [id,a] of [['a1',T.y08],['a2',T.y22],['a3',T.nex],['a4',T.car]])rise(id,ss(a,a+.4,t),20);
+ op('b',ss(T.li,T.li+.5,t));for(const [id,a] of [['b1',T.ai],['b2',T.con],['b3',T.ann],['b4',T.dc]])rise(id,ss(a,a+.4,t),20);
+ op('sa',.55*ss(T.y22,T.y22+.6,t)*(1-ss(T.li-.5,T.li,t)));op('sb',.55*ss(T.li,T.li+.6,t));};
+window.ready=1;
+</script></body></html>

@@ -1,0 +1,40 @@
+<html><head><!--#head--></head><body>
+<script type=module>
+import {ss,lerp,back,C,DEFS,BG,fig,params,$,op,rise,tr,boot} from './paper.js';
+boot();const T=params({hurt:4.78,young:14.18,jobs:18.2,flip:23.78,shut:28.93,notw:34.17,learn:37.88,d:45.8});
+let ins='';for(let i=0;i<10;i++)ins+=`<g id=i${i}>${fig(0,0,1.1,C.navy)}</g>`;
+let q='';for(let i=0;i<6;i++)q+=`<g id=q${i}>${fig(0,0,1.4,C.coral)}</g>`;
+const SG=['TYPIST','SECRETARY','WAITRESS'];let sg='';SG.forEach((s,i)=>{const h=170+i*80;sg+=`<g id=sg${i}><rect x="-6" y="${-h}" width="12" height="${h}" fill="${C.wood}"/><g filter="url(#sh)"><rect x="-80" y="${-h-56}" width="160" height="56" rx="6" fill="${C.paper}" filter="url(#torn2)"/></g><text x="0" y="${-h-20}" text-anchor="middle" font-family="Archivo Black" font-size="${s.length>7?19:22}" fill="${C.navy}">${s}</text></g>`;});
+$('s').innerHTML=DEFS+BG+`<g filter="url(#sh)"><rect x="1000" y="380" width="520" height="540" rx="8" fill="${C.teal}" filter="url(#torn2)"/><path d="M970 390 L1260 250 L1550 390Z" fill="${C.navy}" filter="url(#torn2)"/></g>
+<rect x="1030" y="470" width="460" height="160" rx="10" fill="#e9dcc2"/>${ins}
+<text id=lab x="1260" y="440" text-anchor="middle" font-family="Archivo Black" font-size="28" fill="${C.paper}">SWITCHBOARD</text>
+<rect x="1190" y="690" width="140" height="230" fill="#3c2a1c"/>
+<g id=door filter="url(#sh)"><rect x="1190" y="690" width="140" height="230" fill="${C.wood}" filter="url(#torn2)"/><circle cx="1312" cy="800" r="8" fill="${C.navy}"/></g>
+<g filter="url(#sh)"><rect x="-20" y="920" width="1960" height="200" fill="${C.mustard}" filter="url(#torn)"/></g>${sg}${q}`;
+$('h').innerHTML=`<div id=a style="position:absolute;left:170px;top:240px;width:780px"><div class=k>1920s · telephone operators</div>
+<div id=a1 class=t style="position:relative;font-size:54px;margin-top:20px">Hit hardest: the operators <span style="color:${C.coral}">already in the job.</span></div>
+<div id=a2 class=t style="position:relative;font-size:54px;margin-top:18px">The young ones who came next: <span style="color:${C.coral}">fine.</span></div>
+<div id=a3 class=b style="position:relative;font-size:36px;margin-top:16px;font-weight:600">Typists. Secretaries. Waitresses.</div></div>
+<div id=b style="position:absolute;left:170px;top:240px;width:780px"><div class=k>2026</div><div class=t style="position:relative;font-size:68px;margin-top:20px">The other way round.</div>
+<div id=b1 class=t style="position:relative;font-size:48px;margin-top:20px">The people inside: safe.<br>The newcomers: <span style="color:${C.coral}">shut out.</span></div></div>
+<div id=c style="position:absolute;left:170px;top:240px;width:780px"><div class=t style="position:relative;font-size:56px">Not whether new jobs appear.</div>
+<div id=c1 class=t style="position:relative;font-size:66px;margin-top:20px">Who gets to <span style="color:${C.coral}">learn the old ones.</span></div></div>
+<div id=src class=src>FEIGENBAUM &amp; GROSS · QUARTERLY JOURNAL OF ECONOMICS · 2024</div>`;
+await document.fonts.ready;
+const hurt=new Set([0,2,5,7,9]);
+window.renderAt=t=>{
+ const era2=ss(T.flip,T.flip+.8,t);
+ $('lab').textContent=t<T.flip?'SWITCHBOARD':'THE JOB';
+ for(let i=0;i<10;i++){const f=hurt.has(i)?ss(T.hurt+.3+i*.06,T.hurt+1.6+i*.06,t)*(1-era2):0;const e=$('i'+i);e.setAttribute('transform',`translate(${1070+i*42},${600+f*30+(i%2)*10})`);e.style.opacity=1-f*.88;}
+ const shut=ss(T.shut,T.shut+.5,t);$('door').setAttribute('transform',`translate(1190,0) scale(${lerp(.08,1,shut)},1) translate(-1190,0)`);
+ SG.forEach((s,i)=>{const a=back(T.jobs+i*.3,T.jobs+i*.3+.5,t)*(1-era2);tr('sg'+i,`translate(${1585+i*115},${930}) scale(${Math.max(.001,a)})`);});
+ for(let i=0;i<6;i++){const w=ss(T.young+i*.3,T.young+2.4+i*.3,t),bk=ss(T.flip-.2,T.flip+.6,t);const qx=1120-i*120,qy=960;
+  // walk to door then out to the signs on the right
+  let x,y;if(w<.5){const k=w/.5;x=lerp(qx,1260,k);y=lerp(qy,900,k);}else{const k=(w-.5)/.5;x=lerp(1260,1560+(i%3)*115+((i/3|0))*45,k);y=lerp(900,960,k);}
+  x=lerp(x,qx,bk);y=lerp(y,qy,bk);const bob=w>0&&w<1&&bk<1?Math.abs(Math.sin(t*7+i))*6:0;
+  tr('q'+i,`translate(${x},${y-bob})`);$('q'+i).style.opacity=ss(.1+i*.08,.4+i*.08,t);}
+ op('a',ss(0,.5,t)*(1-ss(T.flip-.5,T.flip,t)));rise('a1',ss(T.hurt,T.hurt+.5,t),20);rise('a2',ss(T.young,T.young+.5,t),20);rise('a3',ss(T.jobs,T.jobs+.5,t),20);
+ rise('b',ss(T.flip,T.flip+.6,t)*(1-ss(T.notw-.5,T.notw,t)),30);rise('b1',ss(T.shut,T.shut+.5,t),20);
+ rise('c',ss(T.notw,T.notw+.6,t),30);rise('c1',ss(T.learn,T.learn+.5,t),20);op('src',.55*ss(.3,1,t)*(1-ss(T.flip-.5,T.flip,t)));};
+window.ready=1;
+</script></body></html>
